@@ -100,6 +100,7 @@ class Module(MgrModule):
         fs_map = self.get('fs_map')
         if len(fs_map['filesystems']) > 1:
             return -errno.EINVAL, '', "filesystem argument is required when there is more than one file system"
+        
         elif len(fs_map['filesystems']) == 1:
             return 0, fs_map['filesystems'][0]['mdsmap']['fs_name'], "Success"
         else:
